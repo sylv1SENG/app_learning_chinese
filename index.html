@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apprends le Mandarin !</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🐉 Apprends le Mandarin !</h1>
+    <p>Clique sur un thème pour commencer</p>
+  </header>
+
+  <!-- Home: theme grid -->
+  <main id="home-screen">
+    <div class="theme-grid" id="theme-grid"></div>
+  </main>
+
+  <!-- Flashcard screen -->
+  <section id="flashcard-screen">
+    <div class="top-bar">
+      <button class="back-btn" onclick="goHome()" aria-label="Retour">⬅</button>
+      <span class="theme-title" id="theme-title"></span>
+      <span class="progress" id="progress-text"></span>
+    </div>
+
+    <div class="card-container" onclick="flipCard()">
+      <div class="card" id="card">
+        <div class="card-face card-front">
+          <span class="chinese" id="chinese"></span>
+          <span class="pinyin" id="pinyin"></span>
+          <span class="card-label">Clique pour voir la traduction</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="french" id="french"></span>
+          <span class="card-label">Traduction en français</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="nav-btn" onclick="prevCard()" aria-label="Précédent">◀</button>
+      <button class="speak-btn" onclick="speakCurrent()" aria-label="Écouter">🔊</button>
+      <button class="nav-btn" onclick="nextCard()" aria-label="Suivant">▶</button>
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <p class="hint">⌨ Flèches gauche/droite pour naviguer &bull; Espace pour retourner</p>
+
+    <button class="quiz-start-btn" id="quiz-start-btn" onclick="startQuiz()">🎯 Passer le Quiz !</button>
+  </section>
+
+  <!-- Quiz screen -->
+  <section id="quiz-screen">
+    <div class="top-bar">
+      <button class="back-btn" onclick="quitQuiz()" aria-label="Retour">⬅</button>
+      <span class="theme-title" id="quiz-theme-title"></span>
+      <span class="progress" id="quiz-progress-text"></span>
+    </div>
+
+    <div class="quiz-question-card">
+      <span class="chinese" id="quiz-chinese"></span>
+      <span class="pinyin" id="quiz-pinyin"></span>
+      <p class="quiz-instruction">Quelle est la traduction ?</p>
+    </div>
+
+    <div class="quiz-choices" id="quiz-choices"></div>
+
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="quiz-progress-bar"></div>
+    </div>
+  </section>
+
+  <!-- Result screen -->
+  <section id="result-screen">
+    <div class="result-card" id="result-card">
+      <div class="result-score" id="result-score"></div>
+      <p class="result-message" id="result-message"></p>
+      <div class="result-buttons">
+        <button class="result-btn" onclick="startQuiz()">🔄 Recommencer</button>
+        <button class="result-btn" onclick="goHomeFromQuiz()">🏠 Accueil</button>
+      </div>
+    </div>
+
+    <!-- Panda celebration -->
+    <div class="panda-celebration" id="panda-celebration">
+      <div class="panda">
+        <div class="panda-body">
+          <div class="panda-face">
+            <div class="panda-ear panda-ear-left"></div>
+            <div class="panda-ear panda-ear-right"></div>
+            <div class="panda-eye panda-eye-left"><div class="panda-pupil"></div></div>
+            <div class="panda-eye panda-eye-right"><div class="panda-pupil"></div></div>
+            <div class="panda-nose"></div>
+            <div class="panda-mouth"></div>
+            <div class="panda-blush panda-blush-left"></div>
+            <div class="panda-blush panda-blush-right"></div>
+          </div>
+          <div class="panda-arm panda-arm-left"></div>
+          <div class="panda-arm panda-arm-right"></div>
+        </div>
+      </div>
+      <p class="panda-speech" id="panda-speech">太棒了！<br>Super, tu es un champion !</p>
+      <div class="confetti-container" id="confetti-container"></div>
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
